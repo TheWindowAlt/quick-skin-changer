@@ -1,7 +1,3 @@
-// Quick Skin Changer — pick a vehicle skin from a dropdown in the Openplanet
-// "Plugins" menu and apply it. The swap becomes visible at the game's next
-// skin reload: opening/closing the pause menu (ESC) or a map change.
-
 #if TMNEXT
 
 GameInfo@ gi = GameInfo();
@@ -13,7 +9,7 @@ bool firstLoad = true;
 array<Skin@> favoriteSkins;
 array<Skin@> prestigeSkins;
 
-Skin@ lastApplied;      // last skin applied by this plugin (may be stale if changed in the garage)
+Skin@ lastApplied;
 bool usingPrestige = false;
 
 void Main() {
@@ -73,11 +69,9 @@ void RenderSkinMenuSection(const string &in title, array<Skin@>@ skins, bool pre
         }
     }
     if (skins.Length == 0) {
-        UI::MenuItem("(none found — use Reload skins)", "", false, false);
+        UI::MenuItem("(none found, use Reload skins)", "", false, false);
     }
 }
-
-// ------------------------------------------------------------- coroutines
 
 void LoadSkinsCoroutine() {
     loading = true;
@@ -109,9 +103,12 @@ void ApplySkinCoroutine(ref@ skinRef) {
     if (ok) {
         UI::ShowNotification("Quick Skin Changer",
             "Skin set to: " + skin.DisplayName()
-            + "\nVisible the next time you load into a map.", 5000);
+            + "\nVisible the next time you load into a map.",
+            vec4(0.10f, 0.45f, 0.15f, 1), 5000);
     } else {
-        UI::ShowNotification("Quick Skin Changer", "Failed to set skin: " + skin.DisplayName(), 5000);
+        UI::ShowNotification("Quick Skin Changer",
+            "Failed to set skin: " + skin.DisplayName(),
+            vec4(0.55f, 0.08f, 0.08f, 1), 5000);
     }
 
     busy = false;
@@ -124,7 +121,6 @@ void ResetToDefaultCoroutine() {
     auto dataFileMgr = gi.DataFileMgr;
     if (dataFileMgr !is null) {
         MwId userId = gi.UserId;
-        // Unset returns the generic task result, not the typed skin one.
         CWebServicesTaskResult@ req =
             dataFileMgr.AccountSkin_NadeoServices_Unset(userId, "Models/CarSport");
         while (req.IsProcessing) {
@@ -132,7 +128,7 @@ void ResetToDefaultCoroutine() {
         }
         bool cleared = req.HasSucceeded;
         if (req.HasFailed) {
-            error("QuickSkinChanger: unsetting skin failed: "
+            error("quick-skin-changer: unsetting skin failed: "
                 + req.ErrorType + " | " + req.ErrorCode + " | " + req.ErrorDescription);
         }
         dataFileMgr.TaskResult_Release(req.Id);
@@ -140,7 +136,12 @@ void ResetToDefaultCoroutine() {
         if (cleared) {
             UI::ShowNotification("Quick Skin Changer",
                 "Skin cleared — back to default."
-                + "\nVisible the next time you load into a map.", 5000);
+                + "\nVisible the next time you load into a map.",
+                vec4(0.10f, 0.45f, 0.15f, 1), 5000);
+        } else {
+            UI::ShowNotification("Quick Skin Changer",
+                "Failed to clear skin.",
+                vec4(0.55f, 0.08f, 0.08f, 1), 5000);
         }
     }
 

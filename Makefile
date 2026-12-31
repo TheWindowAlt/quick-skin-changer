@@ -1,15 +1,6 @@
-# Openplanet plugin build + install for KDevelop's Custom Build System.
-#
-# Targets:
-#   build   — packages info.toml + src/ into QuickSkinChanger.op
-#   install — copies the plugin source folder into your Openplanet plugins dir
-#   clean   — removes the packaged .op
+PLUGIN_DIR ?= /home/thewindowstreamz/.local/share/Steam/steamapps/compatdata/2225070/pfx/drive_c/users/steamuser/OpenplanetNext/Plugins/quick-skin-changer
 
-# Edit this if your Openplanet plugins folder moves (note: it must NOT be named
-# the same as the .op, or Openplanet sees two copies of the same plugin).
-PLUGIN_DIR ?= /home/thewindowstreamz/.local/share/Steam/steamapps/compatdata/2225070/pfx/drive_c/users/steamuser/OpenplanetNext/Plugins/QuickSkinChanger
-
-PLUGIN_OP := QuickSkinChanger.op
+PLUGIN_OP := quick-skin-changer.op
 
 .PHONY: build install clean
 

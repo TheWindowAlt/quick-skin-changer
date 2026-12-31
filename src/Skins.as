@@ -55,13 +55,13 @@ class PrestigeSkin : Skin {
 void LoadFavoriteSkins(GameInfo@ gi, array<Skin@> &out result) {
     auto dataFileMgr = gi.DataFileMgr;
     if (dataFileMgr is null) {
-        error("QuickSkinChanger: DataFileMgr not available (are you at the main menu?)");
+        error("quick-skin-changer: DataFileMgr not available (are you at the main menu?)");
         return;
     }
 
     MwId userId = gi.UserId;
     if (userId.Value == 0) {
-        error("QuickSkinChanger: no local user found yet");
+        error("quick-skin-changer: no local user found yet");
         return;
     }
 
@@ -81,7 +81,7 @@ void LoadFavoriteSkins(GameInfo@ gi, array<Skin@> &out result) {
     }
 
     if (req.HasFailed) {
-        error("QuickSkinChanger: getting favorite skins failed: "
+        error("quick-skin-changer: getting favorite skins failed: "
             + req.ErrorType + " | " + req.ErrorCode + " | " + req.ErrorDescription);
     }
 
@@ -104,11 +104,11 @@ bool EquipFavoriteSkin(GameInfo@ gi, FavoriteSkin@ skin) {
 
     bool ok = req.HasSucceeded;
     if (ok) {
-        trace("QuickSkinChanger: vehicle skin set to: " + req.Skin.DisplayName);
+        trace("quick-skin-changer: vehicle skin set to: " + req.Skin.DisplayName);
     }
 
     if (req.HasFailed) {
-        error("QuickSkinChanger: setting skin failed: "
+        error("quick-skin-changer: setting skin failed: "
             + req.ErrorType + " | " + req.ErrorCode + " | " + req.ErrorDescription);
     }
 
@@ -136,7 +136,7 @@ void LoadPrestigeSkins(GameInfo@ gi, array<Skin@> &out result) {
     }
 
     if (req.HasFailed) {
-        error("QuickSkinChanger: getting prestige list failed: "
+        error("quick-skin-changer: getting prestige list failed: "
             + req.ErrorType + " | " + req.ErrorCode + " | " + req.ErrorDescription);
     }
 
@@ -155,11 +155,11 @@ bool EquipPrestigeSkin(GameInfo@ gi, PrestigeSkin@ skin) {
 
     bool ok = req.HasSucceeded;
     if (ok) {
-        trace("QuickSkinChanger: prestige skin set to: " + skin.Name);
+        trace("quick-skin-changer: prestige skin set to: " + skin.Name);
     }
 
     if (req.HasFailed) {
-        error("QuickSkinChanger: setting prestige skin failed: "
+        error("quick-skin-changer: setting prestige skin failed: "
             + req.ErrorType + " | " + req.ErrorCode + " | " + req.ErrorDescription);
     }
 
@@ -171,8 +171,6 @@ void ResetPrestige(GameInfo@ gi) {
     auto userMgr = gi.UserManagerScript;
     if (userMgr is null) return;
 
-    // Resetting when no prestige is active fails with C-BG-03-01
-    // ("Unknown current account prestige"), so only reset if one is set.
     CWebServicesTaskResult_UserPrestigeScript@ cur =
         userMgr.Prestige_GetCurrentAccountPrestige(gi.UserId);
     while (cur.IsProcessing) {
@@ -189,7 +187,7 @@ void ResetPrestige(GameInfo@ gi) {
     }
 
     if (req.HasFailed) {
-        error("QuickSkinChanger: resetting prestige failed: "
+        error("quick-skin-changer: resetting prestige failed: "
             + req.ErrorType + " | " + req.ErrorCode + " | " + req.ErrorDescription);
     }
 
